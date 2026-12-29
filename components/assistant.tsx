@@ -2,6 +2,7 @@
 
 import { AiConnect, McpToolSource } from '@tensorpass/aiconnect';
 import { AiConnectProvider, useAiChat, useAiConnect, type ChatTurn } from '@tensorpass/aiconnect-react';
+import { AnswerText } from '@tensorpass/aiconnect-react/parts';
 import { ArrowRight, BookOpen, CircleAlert, RotateCcw, ShieldCheck, Sparkles, Square } from 'lucide-react';
 import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
@@ -90,7 +91,10 @@ export function AssistantWorkspace({ configuration }: { configuration: 'missing'
           const links = citations(turn);
           return <article className="chat-turn" key={index}>
             <p className="chat-question">{turn.question}</p>
-            {turn.answer && <p className="chat-answer">{turn.answer}</p>}
+            {turn.answer && <div className="chat-answer">
+              <AnswerText text={turn.answer} streaming={chat.busy && index === chat.turns.length - 1}
+                linkAllowed={chat.linkAllowed} blocked={Boolean(turn.blocked)} />
+            </div>}
             {turn.stopped && <p className="muted">Response stopped.</p>}
             {turn.tools.length > 0 && <details className="chat-tools"><summary>Tool activity</summary>
               <ul className="source-list">{turn.tools.map(({ call, result }) => <li key={call.id}>

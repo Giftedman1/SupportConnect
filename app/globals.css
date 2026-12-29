@@ -157,8 +157,17 @@ textarea.control { min-height: 88px; resize: vertical; }
 .chat-panel { min-width: 0; }
 .chat-scroll { display: grid; gap: 14px; margin: 16px 0; }
 .chat-turn { border-top: 1px solid var(--line); padding-top: 12px; }
-.chat-question, .chat-answer { white-space: pre-wrap; }
-.chat-question { font-weight: 650; margin-bottom: 9px; }
+.chat-question { white-space: pre-wrap; font-weight: 650; margin-bottom: 9px; }
+.chat-answer {
+  --aic-ink: var(--ink);
+  --aic-muted: var(--muted);
+  --aic-border: var(--line);
+  --aic-field-edge: var(--accent);
+  --aic-m-ink-2: var(--ink);
+  --aic-m-fill: var(--soft);
+}
+.chat-answer .aic-answer { font-size: inherit; line-height: inherit; }
+.chat-answer .aic-answer a { color: var(--accent); }
 .chat-tools { font-size: .86rem; margin-top: 6px; }
 .chat-form { margin-top: 15px; }
 .chat-source { display: block; width: fit-content; }
