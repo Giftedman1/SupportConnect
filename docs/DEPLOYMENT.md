@@ -19,7 +19,7 @@ If Windows reports a file-sharing error loading Next's installed SWC binary in a
 | Application environment | Optional `NEXT_PUBLIC_TENSORPASS_SITE_KEY` per deployment environment. It is public and is inlined during the build. |
 | Tooling environment | Optional `NEXT_TELEMETRY_DISABLED=1` to disable Next.js tooling telemetry. |
 
-The standalone Vercel project deploys from Git. The initial unkeyed release verified the site, callback page and MCP route. Vercel preview URLs each have their own hostname, so scope a key issued for `supportconnect.vercel.app` to Production. A deployment login or access interstitial can prevent an anonymous browser or external service from reaching the app. [Vercel project configuration](https://vercel.com/docs/project-configuration) · [Vercel environment variables](https://vercel.com/docs/environment-variables) · [Vercel Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
+The standalone Vercel project deploys from Git. Its owner-issued TensorPass key is configured for `supportconnect.vercel.app` in Production. Vercel preview URLs each have their own hostname. A deployment login or access interstitial can prevent an anonymous browser or external service from reaching the app. [Vercel project configuration](https://vercel.com/docs/project-configuration) · [Vercel environment variables](https://vercel.com/docs/environment-variables) · [Vercel Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
 
 ## Obtain and configure a site key
 

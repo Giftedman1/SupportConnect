@@ -44,6 +44,12 @@ npm run test:e2e
 
 Install Chromium with `npx playwright install chromium` or set `SUPPORTCONNECT_BROWSER` to a local Chromium-family executable. To capture screenshots, set `SUPPORTCONNECT_CAPTURE=1` before the browser run. Capture is skipped on regular regression runs. See the [deployment guide](DEPLOYMENT.md) for the local Windows compiler workaround.
 
+## Production TensorPass status
+
+On the public production hostname, the assistant accepted the owner-issued site-key configuration and removed its missing-key notice. The hosted regression checks passed for eight routes, search, error lookup, diagnostics and Markdown export. The real MCP client called all six read-only tools directly on the public endpoint.
+
+In a fresh automated Edge session, the TensorPass SDK offered the connection control and withheld the anonymous composer. The SDK restricts anonymous answers to human-operated browsers. No provider request, model reply or model-initiated tool call was observed in that session. Manual anonymous eligibility, a tool-backed answer, authenticated sign-in and cancellation remain open. The earlier scripted tests cover UI behaviour in controlled sessions. [Production assistant](https://supportconnect.vercel.app/assistant)
+
 ## Scope of the results
 
-The browser and protocol checks cover local production behaviour and a simulated answering boundary. Live Wallet, OpenRouter and TensorPass authentication, real anonymous eligibility, quota behaviour on the hosted service and assistance from a live provider require a user-authorised deployment and test setup. Automated accessibility checks are evidence about the tested pages and rules, not a WCAG conformance assessment.
+The controlled browser checks exercise a simulated answering boundary. Live Wallet, OpenRouter and TensorPass authentication, human anonymous eligibility, hosted quota behaviour and a genuine provider reply are still unverified. Automated accessibility results cover the tested pages and rules.

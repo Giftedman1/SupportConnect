@@ -47,4 +47,4 @@ The suggested demonstration is to search for the missing composer, show the retr
 
 The application builds locally and on its standalone Vercel project. A site key is required for TensorPass web sign-in and eligible anonymous answers. Follow the owner-side steps, verify the authenticated callback and review privacy and hosting rate limits before a wider pilot. [Deployment](DEPLOYMENT.md)
 
-The earlier OneDrive compiler workaround was unnecessary in a clean local directory. The release was installed and built there using ordinary npm commands and the installed compiler. TensorPass live testing awaits site-key setup or an approved provider session. [Release checklist](RELEASE.md)
+The earlier OneDrive compiler workaround was unnecessary in a clean local directory. The release was installed and built there using ordinary npm commands and the installed compiler. The production site key is active. Live answering still requires a manual visitor check or an approved provider session. [Production test status](TESTING.md#production-tensorpass-status)

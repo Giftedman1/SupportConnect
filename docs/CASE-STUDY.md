@@ -12,7 +12,7 @@ The assistant uses the official TensorPass client. The crucial design choice com
 
 ## Verification and potential impact
 
-Unit tests check the corpus, decision outcomes and reports. Protocol tests check real discovery, tools and input/output limits. Browser workflows cover responsive routes, keyboard access, the app’s report export and controlled assistant states. The live provider step remains an owner-authorised pilot task. Read [testing](TESTING.md) for results and exceptions.
+Unit tests check the corpus, decision outcomes and reports. Protocol tests check real discovery, tools and input/output limits. Browser workflows cover responsive routes, keyboard access, the app’s report export and controlled assistant states. The production site key is active. TensorPass withheld anonymous answering in the automated browser, so live answer verification needs a manual visitor check. [Production test status](TESTING.md#production-tensorpass-status)
 
 In a real pilot, measure self-service resolution rate, successful search rate, escalation report completeness and time to resolution. Define each measure and collect a privacy-reviewed baseline first. The demo establishes functionality and supplies a testable design. It does not establish savings, conversion lift or improvement in resolution time.
 
