@@ -207,9 +207,11 @@ textarea.control { min-height: 88px; resize: vertical; }
   .pad, .prose-card, .side-panel { padding: 16px; }
   .form-grid { grid-template-columns: minmax(0,1fr); }
 }
-@media (max-width: 359px) {
+@media (max-width: 420px) {
   .header-cta { display: none; }
   .mobile-assistant-link { display: block; }
+}
+@media (max-width: 359px) {
   .theme-button { width: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {

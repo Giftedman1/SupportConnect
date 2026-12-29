@@ -2,6 +2,8 @@
 
 **Resolve problems faster. Escalate with confidence.**
 
+[Open the live SupportConnect app](https://supportconnect.vercel.app/)
+
 SupportConnect is an independent technical support portal for AI Connect users and integrators. Visitors can find sourced documentation, follow a diagnostic path, look up a failure code or prepare a Markdown escalation. When a supported answering session is available, an assistant can consult the same public knowledge through read-only MCP tools.
 
 SupportConnect is a standalone portfolio demonstration. TensorPass did not sponsor or endorse it. [Published technical investigation on issue #2030](https://github.com/tensorpass/aiconnect/issues/2030#issuecomment-8186300229)
