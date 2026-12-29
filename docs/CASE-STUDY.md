@@ -12,7 +12,7 @@ The assistant uses the official TensorPass client. The crucial design choice com
 
 ## Verification and potential impact
 
-Unit tests check the corpus, decision outcomes and reports. Protocol tests check real discovery, tools and input/output limits. Browser workflows cover responsive routes, keyboard access, the app’s report export and controlled assistant states. The production site key is active. TensorPass withheld anonymous answering in the automated browser, so live answer verification needs a manual visitor check. [Production test status](TESTING.md#production-tensorpass-status)
+Unit tests check the corpus, decision outcomes and reports. Protocol tests cover discovery, tools and input/output limits. Browser workflows cover responsive routes, keyboard access, report export and controlled assistant states. On production, an anonymous visitor asked about `wallet_updated` and received a useful recommendation to reload the affected tab. The turn showed a completed error-code lookup, the official Wallet protocol citation and two remaining free answers. Live sign-in, cancellation, provider-error recovery and exhaustion remain untested. [Production test status](TESTING.md#production-tensorpass-status)
 
 In a real pilot, measure self-service resolution rate, successful search rate, escalation report completeness and time to resolution. Define each measure and collect a privacy-reviewed baseline first. The demo establishes functionality and supplies a testable design. It does not establish savings, conversion lift or improvement in resolution time.
 
@@ -21,7 +21,7 @@ In a real pilot, measure self-service resolution rate, successful search rate, e
 | Time | Show |
 |---|---|
 | 0:00–0:35 | Search the homepage for “missing composer.” Open the result. Point to the exact flags and the official sources. |
-| 0:35–1:15 | In an approved real session, ask the assistant to look up `wallet_updated`, explain the first step and cite the official source. Open Tool activity and the retrieved source. If a real session is unavailable, show the current connection state and the real protocol test, and describe the scripted response test as a fixture. |
+| 0:35–1:15 | Show the verified anonymous `wallet_updated` reply, its completed tool activity and the retrieved Wallet protocol link. In a new demo, send the prompt only if the visitor is eligible and agrees to use a free answer. |
 | 1:15–1:35 | Look up `wallet_updated` in Error explorer. Explain why reloading the affected tab is the first action. |
 | 1:35–2:10 | Run the missing-composer diagnostic with `answering=true`. Mark it unresolved, add a synthetic environment and reproduction, then export Markdown. |
 | 2:10–3:00 | Explain the difference between connected, answering and busy. Mention separate checks for positive and unknown allowance, Stop and completion at zero, the project’s privacy decisions and the limits of local evidence. |
