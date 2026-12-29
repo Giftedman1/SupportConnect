@@ -1,0 +1,47 @@
+# Testing
+
+## Environment
+
+Windows 11 Pro x64, Node.js 22.23.3, npm 10.9.9 and Microsoft Edge 159.0.4402.72 in a temporary headless context. The Next.js production build served the browser tests. The npm lockfile and SDK versions match the application described in the README.
+
+## Verification layers
+
+| Layer | What it exercises |
+|---|---|
+| Unit | Article validation and related slugs, ranked search, error lookup, every diagnostic branch, report validation and formatting, MCP schema and byte bounds, site-key preflight and answer/Stop state selection |
+| Protocol integration | Actual production route with the MCP TypeScript client and AI Connect `McpToolSource`. Initialization, six read-only tools, valid calls, unknown identifiers, invalid schemas, rejected foreign Origin, oversized request and expected GET 405 |
+| Production browser | Home, search and 404, diagnostic handoff, form validation and Markdown preview, clipboard and real local file download, error lookup and actual SDK picker with missing site key |
+| Controlled browser | Production view and actual SDK hook with a scripted client. Initial checking, anonymous positive and unknown counts, connected and unavailable states, cancellation, completion at zero, a named provider error with subsequent composer availability, and invalid site-key preflight. A scripted model requested a real MCP article; the test asserted a successful tool response and the links rendered in the assistant. |
+| Responsive and accessibility | Eight routes checked for horizontal overflow at 320, 375, 768, 1024 and 1440 CSS pixels. Primary navigation, keyboard skip link, light active views and a dark home axe scan |
+
+The controlled assistant fixture is bundled only by the test suite, with a simple link stand-in for Next navigation. It never registers a product route. It uses real MCP discovery but supplies a deterministic answer and supports abort. There is no live provider response, service eligibility check, or account authentication in that result.
+
+## Final results
+
+- npm audit reported **0 known vulnerabilities** for the final lockfile at the time of the run.
+- ESLint and TypeScript passed. Next.js completed the production build with 31 generated pages, including 19 help articles.
+- The final lockfile pins ESLint 9.39.5 because the Next.js lint plugins still declare ESLint 9 peer support. npm marks that version deprecated. The lint and audit passed again after the pin, and the pin affects development tooling only.
+- Node test runner passed **8 of 8** domain tests.
+- Playwright passed **17 of 17** checks, including four portfolio screenshot captures in one check. The suite verified browser-facing loopback origins with both protocol clients and the production assistant code.
+- Axe found zero violations in the selected WCAG-tagged rules for six light-mode pages and one dark-mode home check. Keyboard testing verified the skip link, route navigation, and mobile menu focus entry and return.
+
+Lighthouse 13.9.1 reported performance **96**, accessibility **100**, best practices **100** and SEO **100** on the updated local homepage with mobile simulation. It measured 0.8 s LCP, 240 ms total blocking time and 0 CLS. The release includes this summary. The raw generated report is ignored. These local scores do not establish hosted performance or WCAG conformance.
+
+The final source-only copy was tested outside OneDrive on Windows. After `npm ci`, Next loaded the native SWC package directly from that checkout's `node_modules`. Type generation, the build and Playwright ran without compiler-path overrides or copied binaries. The Ubuntu CI workflow is prepared and will run on an authorised GitHub push or pull request. Linux and Vercel builds remain unverified.
+
+## Run
+
+```sh
+npm audit --audit-level=high
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run test:e2e
+```
+
+Install Chromium with `npx playwright install chromium` or set `SUPPORTCONNECT_BROWSER` to a local Chromium-family executable. To capture screenshots, set `SUPPORTCONNECT_CAPTURE=1` before the browser run. Capture is skipped on regular regression runs. See the [deployment guide](DEPLOYMENT.md) for the local Windows compiler workaround.
+
+## Scope of the results
+
+The browser and protocol checks cover local production behaviour and a simulated answering boundary. Live Wallet, OpenRouter and TensorPass authentication, real anonymous eligibility, quota behaviour on the hosted service and assistance from a live provider require a user-authorised deployment and test setup. Automated accessibility checks are evidence about the tested pages and rules, not a WCAG conformance assessment.
