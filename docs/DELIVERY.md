@@ -2,7 +2,7 @@
 
 ## Summary and preview
 
-SupportConnect is a standalone, independently branded support portal for AI Connect. It provides sourced self-service content, deterministic troubleshooting, an official SDK assistant, and a local technical report workflow. The verified production preview runs at [http://127.0.0.1:4173](http://127.0.0.1:4173).
+SupportConnect is a standalone, independently branded support portal for AI Connect. It provides sourced self-service content, deterministic troubleshooting, an official SDK assistant, and a local technical report workflow. This document records the local release review. The deployed app is available at [supportconnect.vercel.app](https://supportconnect.vercel.app/).
 
 ## Delivered features
 
@@ -45,6 +45,6 @@ The suggested demonstration is to search for the missing composer, show the retr
 
 ## Owner decisions and launch limits
 
-The application builds and serves locally. A public preview needs approval, a deployment origin and a decision on which test accounts or sessions to authorise. A site key is required for TensorPass web sign-in and eligible anonymous answers. Use the legitimate owner-side steps, verify the callback and take a privacy and hosting-rate-limit pass before a wider pilot. [Deployment](DEPLOYMENT.md)
+The application builds locally and on its standalone Vercel project. A site key is required for TensorPass web sign-in and eligible anonymous answers. Follow the owner-side steps, verify the authenticated callback and review privacy and hosting rate limits before a wider pilot. [Deployment](DEPLOYMENT.md)
 
-The earlier OneDrive compiler workaround was unnecessary in a clean local directory. The release was installed and built there using ordinary npm commands and the installed compiler. Hosted verification and TensorPass live testing remain separate owner-approved steps. [Release checklist](RELEASE.md)
+The earlier OneDrive compiler workaround was unnecessary in a clean local directory. The release was installed and built there using ordinary npm commands and the installed compiler. TensorPass live testing awaits site-key setup or an approved provider session. [Release checklist](RELEASE.md)

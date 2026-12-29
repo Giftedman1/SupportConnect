@@ -10,14 +10,14 @@ The release built in a fresh Windows directory outside OneDrive on Node.js 22.23
 
 ## Publication checklist
 
-- Publish the app files at the root of the standalone public [Giftedman1/SupportConnect repository](https://github.com/Giftedman1/SupportConnect).
+- The release files are at the root of the standalone public [Giftedman1/SupportConnect repository](https://github.com/Giftedman1/SupportConnect).
 - The owner selected [Apache 2.0](../LICENSE) for original SupportConnect code and content. [Third-party notices](../THIRD-PARTY-NOTICES.md)
 - Publish source, lockfile, the empty `.env.example`, curated documentation and screenshots. Keep local environment files, dependencies, build output, raw audits, test traces and previous project material out of the repository.
-- Review the included Ubuntu/Node 22 workflow results on the first authorised GitHub push. GitHub CI is configured to build and test only.
-- Use a separate Vercel Next.js project and follow the documented approval and environment steps. Linux and Vercel deployment execution were outside this review. [Deployment configuration](DEPLOYMENT.md)
+- The Ubuntu and Node 22 workflow builds and tests each push. The initial workflow led to a narrow-screen header fix. [GitHub Actions results](https://github.com/Giftedman1/SupportConnect/actions/workflows/quality.yml)
+- The separate Vercel project serves the app at its stable public hostname. [Deployment configuration](DEPLOYMENT.md) · [Production site](https://supportconnect.vercel.app/)
 
 ## Live acceptance status
 
 All six read-only MCP tools passed protocol checks against the actual production route. A controlled browser test additionally traversed the real SDK tool loop, executed the article tool over HTTP, and displayed both a help article and official reference. A separate controlled provider error test showed the named code and restored the composer for a later question. Cancellation and quota exhaustion were covered with scripted sessions.
 
-A genuine provider reply, real sign-in, anonymous eligibility and hosted callback remain pending. The owner must approve the domain, deployment and answering path. A public site key from the owner is needed for TensorPass web sign-in and eligible anonymous testing. On a hosted pilot, the process-local rate cap is not a shared quota, and broader manual accessibility testing remains outstanding. [Owner setup and live acceptance checks](DEPLOYMENT.md) · [Three-minute demonstration](CASE-STUDY.md)
+A genuine provider reply, real sign-in, anonymous eligibility and authenticated callback remain pending. A public site key from the owner is needed for TensorPass web sign-in and eligible anonymous testing. The process-local rate cap applies per instance, and broader manual accessibility testing remains outstanding. [Owner setup and live acceptance checks](DEPLOYMENT.md) · [Three-minute demonstration](CASE-STUDY.md)

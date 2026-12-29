@@ -27,7 +27,9 @@ The controlled assistant fixture is bundled only by the test suite, with a simpl
 
 Lighthouse 13.9.1 reported performance **96**, accessibility **100**, best practices **100** and SEO **100** on the updated local homepage with mobile simulation. It measured 0.8 s LCP, 240 ms total blocking time and 0 CLS. The release includes this summary. The raw generated report is ignored. These local scores do not establish hosted performance or WCAG conformance.
 
-The final source-only copy was tested outside OneDrive on Windows. After `npm ci`, Next loaded the native SWC package directly from that checkout's `node_modules`. Type generation, the build and Playwright ran without compiler-path overrides or copied binaries. The Ubuntu CI workflow is prepared and will run on an authorised GitHub push or pull request. Linux and Vercel builds remain unverified.
+The source-only copy was tested outside OneDrive on Windows. After `npm ci`, Next loaded the native SWC package directly from that checkout's `node_modules`. Type generation, the build and Playwright ran without compiler-path overrides or copied binaries. The initial GitHub Actions build also completed on Ubuntu. Its browser suite found a one-pixel header overflow at 375 px, addressed by moving the assistant shortcut into the menu through 420 px. [GitHub Actions results](https://github.com/Giftedman1/SupportConnect/actions/workflows/quality.yml)
+
+The separate Vercel project built successfully and the public site passed checks for eight application routes, static assets, fonts, search, diagnostics, error lookup and Markdown export. A real MCP client initialized the public endpoint and called all six read-only tools. The deployed browser also opened the real SDK connection picker and verified the callback's no-session message. [Production site](https://supportconnect.vercel.app/)
 
 ## Run
 

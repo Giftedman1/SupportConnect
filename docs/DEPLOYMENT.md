@@ -6,11 +6,12 @@ Use Node.js 22.x with the checked-in lockfile. Run `npm ci`, then `npm run build
 
 If Windows reports a file-sharing error loading Next's installed SWC binary in a OneDrive-managed folder, check out the project on a local, unsynced filesystem and rerun `npm ci`. The original in-workspace workaround copied only the installed compiler and set a process-local override. Neither the copied binary nor the override belongs in the project, lockfile or Vercel settings.
 
-## Standalone Vercel project after approval
+## Standalone Vercel project
 
 | Setting | Value |
 |---|---|
-| Git repository | `Giftedman1/supportconnect`, after the owner approves creation and publication |
+| Git repository | `Giftedman1/SupportConnect`, production branch `main` |
+| Production hostname | [supportconnect.vercel.app](https://supportconnect.vercel.app/) |
 | Root directory | Repository root |
 | Framework and Node.js | Next.js preset, Node.js 22.x |
 | Install and build | `npm ci` and `npm run build`, supplied by [vercel.json](../vercel.json) |
@@ -18,7 +19,7 @@ If Windows reports a file-sharing error loading Next's installed SWC binary in a
 | Application environment | Optional `NEXT_PUBLIC_TENSORPASS_SITE_KEY` per deployment environment. It is public and is inlined during the build. |
 | Tooling environment | Optional `NEXT_TELEMETRY_DISABLED=1` to disable Next.js tooling telemetry. |
 
-Choose a new Vercel project. Review Git-triggered deployment before linking the repo. An initial unkeyed deployment can verify the site, callback page and MCP route without enabling anonymous answers. Test with a stable HTTPS hostname when adding the key. Vercel's changing preview URLs each have their own hostname, so a key issued for the stable hostname should stay out of those preview builds. A deployment login or access interstitial can prevent an anonymous browser or external service from reaching the app. Review that setting for the approved pilot. [Vercel project configuration](https://vercel.com/docs/project-configuration) · [Vercel environment variables](https://vercel.com/docs/environment-variables) · [Vercel Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
+The standalone Vercel project deploys from Git. The initial unkeyed release verified the site, callback page and MCP route. Vercel preview URLs each have their own hostname, so scope a key issued for `supportconnect.vercel.app` to Production. A deployment login or access interstitial can prevent an anonymous browser or external service from reaching the app. [Vercel project configuration](https://vercel.com/docs/project-configuration) · [Vercel environment variables](https://vercel.com/docs/environment-variables) · [Vercel Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
 
 ## Obtain and configure a site key
 
